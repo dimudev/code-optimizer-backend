@@ -1,2 +1,10 @@
 node_modules/
+.pnpm-store/
+
+dist/
+
 .env
+.env.local
+
+.vscode/
+.DS_Store

@@ -1,0 +1,2 @@
+@PORT=3000
+GET http://localhost:{{PORT}}/
