@@ -1,2 +1,8 @@
 @PORT=3000
-GET http://localhost:{{PORT}}/
+POST http://localhost:{{PORT}}/api/analyze
+Content-Type: application/json
+
+{
+  "code": "function suma(a, b) { return a + b; }",
+  "action": "explain"
+}

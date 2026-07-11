@@ -1,6 +1,5 @@
 import { generateText } from 'ai';
-
-type CodeAction = 'bugs' | 'optimize' | 'explain'
+import type { CodeAction } from '../models/CodeHistory.js';
 
 const SYSTEM_PROMPTS: Record<CodeAction, string> = {
   bugs: 'You are an elite QA Engineer. Analyze the following code, find security flaws, edge cases, or bugs, and provide a precise fix.',

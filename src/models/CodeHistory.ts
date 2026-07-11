@@ -8,8 +8,8 @@ export interface ICodeHistory {
   originalCode: string
   action: CodeAction
   aiResponse: string
-  createAt: string
-  updateAt: string
+  createdAt: Date
+  updatedAt: Date
 }
 
 const codeHistorySchema = new Schema<ICodeHistory>(
@@ -18,7 +18,7 @@ const codeHistorySchema = new Schema<ICodeHistory>(
     action: {
       type: String,
       required: true,
-      enum: ['optimize, bugs, explain']
+      enum: ['optimize', 'bugs', 'explain']
     },
     aiResponse: {type: String, required: true}
   },
