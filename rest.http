@@ -6,3 +6,12 @@ Content-Type: application/json
   "code": "function suma(a, b) { return a + b; }",
   "action": "explain"
 }
+
+###
+
+GET http://localhost:{{PORT}}/api/analyze/history
+
+
+###
+
+GET http://localhost:{{PORT}}/api/analyze/history/6a5292f7c4e615529a2141cc
