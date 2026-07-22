@@ -12,34 +12,42 @@ export const analyzeCode = async (
   req: Request<unknown, unknown, AnalyzeCodeBody>,
   res: Response
 ): Promise<void> => {
-
   const { code, action } = req.body
 
   if (!code || !action) {
-
     res.status(400).json({
       error: 'Bad Request',
       message: 'Missing parameters, code and action are required'
-    });
+    })
     return
   }
 
   try {
+    const result = generateAIResponse(code, action)
 
-    const aiResponse = await generateAIResponse(code, action)
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+    res.setHeader('Transfer-Encoding', 'chunked')
 
-    const history = new CodeHistory({ action, originalCode: code, aiResponse, })
+    for await (const textChunk of result.textStream) {
+      res.write(textChunk)
+    }
+
+    res.end()
+
+    const fullText = await result.text
+    const history = new CodeHistory({
+      action,
+      originalCode: code,
+      aiResponse: fullText,
+    });
     await history.save()
 
-    res.status(201).json({
-      result: history
-    })
-
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: 'Internal Server Error' });
+    console.error('Error in analyzeCode:', error)
+    if (!res.headersSent) {
+      res.status(500).json({ error: 'Internal Server Error' });
+    }
   }
-
 }
 
 export const getHistory = async (req: Request, res: Response): Promise<void> => {
@@ -85,7 +93,7 @@ export const getHistoryById = async (req: Request, res: Response): Promise<void>
     }
 
     res.status(200).json({
-      resutl: historyRecord
+      result: historyRecord
     })
 
   } catch (error) {
